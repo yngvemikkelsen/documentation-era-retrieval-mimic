@@ -1,0 +1,95 @@
+[11:16:21]   took subject_id from cohort.csv; notes.parquet already had the rest
+[11:16:22]   --mimic4-min-year 2013 via 'year_group': dropped 10,852 of 89,781 notes
+[11:16:22]   mimic3: 41,127 patients -> 15,912 eval notes, 36,814 held out for training
+[11:16:22]   mimic4: 22,407 patients -> 7,801 eval notes, 18,402 held out for training
+[11:16:22] rebuilding the evaluated pairs and attributing each to a patient
+[11:18:19]   mimic3: hash d41e315d7916e8ad OK; 969 patients for 1,000 queries (31 queries share a patient with another)
+[11:20:49]   mimic4: hash 6e76c93baa02ca7b OK; 981 patients for 1,000 queries (19 queries share a patient with another)
+
+========================================================================================================
+1. PATIENT-CLUSTERED INTERVALS, step 2,500
+========================================================================================================
+  clusters are patients; every query of a drawn patient enters together
+
+  mimic3 records
+    metric     contrast                    by query                by patient   width x
+    MRR        b            +0.2239*[+0.200,+0.249]   +0.2239*[+0.201,+0.249]   1.00
+    MRR        c            +0.1627*[+0.140,+0.185]   +0.1627*[+0.139,+0.187]   1.08
+    MRR        d            +0.0613*[+0.042,+0.083]   +0.0613*[+0.040,+0.083]   1.06
+    recall@1   b            +0.1900*[+0.161,+0.220]   +0.1900*[+0.161,+0.219]   0.99
+    recall@1   c            +0.1420*[+0.115,+0.167]   +0.1420*[+0.115,+0.169]   1.05
+    recall@1   d            +0.0480*[+0.023,+0.074]   +0.0480*[+0.022,+0.075]   1.05
+    recall@5   b            +0.2730*[+0.242,+0.304]   +0.2730*[+0.241,+0.305]   1.04
+    recall@5   c            +0.1900*[+0.160,+0.221]   +0.1900*[+0.160,+0.222]   1.01
+    recall@5   d            +0.0830*[+0.055,+0.111]   +0.0830*[+0.054,+0.112]   1.05
+    recall@10  b            +0.2980*[+0.266,+0.331]   +0.2980*[+0.264,+0.332]   1.04
+    recall@10  c            +0.2040*[+0.172,+0.237]   +0.2040*[+0.173,+0.237]   0.98
+    recall@10  d            +0.0940*[+0.065,+0.125]   +0.0940*[+0.064,+0.122]   0.96
+
+  mimic4 records
+    metric     contrast                    by query                by patient   width x
+    MRR        b            +0.2051*[+0.181,+0.227]   +0.2051*[+0.183,+0.229]   1.00
+    MRR        c            +0.1776*[+0.154,+0.201]   +0.1776*[+0.155,+0.200]   0.95
+    MRR        d            +0.0276*[+0.009,+0.046]   +0.0276*[+0.009,+0.046]   0.98
+    recall@1   b            +0.1900*[+0.163,+0.216]   +0.1900*[+0.163,+0.219]   1.05
+    recall@1   c            +0.1620*[+0.134,+0.189]   +0.1620*[+0.135,+0.189]   0.99
+    recall@1   d            +0.0280*[+0.004,+0.054]   +0.0280*[+0.004,+0.053]   0.98
+    recall@5   b            +0.2190*[+0.189,+0.249]   +0.2190*[+0.190,+0.249]   0.98
+    recall@5   c            +0.1960*[+0.167,+0.227]   +0.1960*[+0.166,+0.226]   0.98
+    recall@5   d            +0.0230 [-0.002,+0.047]   +0.0230 [-0.000,+0.047]   0.96
+    recall@10  b            +0.2370*[+0.204,+0.268]   +0.2370*[+0.207,+0.268]   0.95
+    recall@10  c            +0.2150*[+0.185,+0.245]   +0.2150*[+0.185,+0.246]   1.02
+    recall@10  d            +0.0220 [-0.005,+0.048]   +0.0220 [-0.003,+0.048]   0.96
+
+  the asymmetry D = d(earlier) - d(later), clustered in both eras
+    metric                       by query                by patient
+    MRR           +0.0337*[+0.006,+0.062]   +0.0337*[+0.006,+0.062]
+    recall@1      +0.0200 [-0.016,+0.055]   +0.0200 [-0.014,+0.055]
+    recall@5      +0.0600*[+0.025,+0.099]   +0.0600*[+0.023,+0.099]
+    recall@10     +0.0720*[+0.033,+0.113]   +0.0720*[+0.032,+0.110]
+
+========================================================================================================
+2. BM25 LEXICAL BASELINE on the same candidate sets
+========================================================================================================
+  Okapi BM25, k1=1.5, b=0.75; no training, so identical in every cell
+
+  era         BM25 MRR  unadapted     cross       own     BM25 r@10  unadapted     cross       own
+[11:20:55]   scoring BM25 on mimic3 (1,000 documents)
+  mimic3        0.4395     0.1642    0.3268    0.3881        0.6040     0.3200    0.5240    0.6180
+
+    every model minus BM25 on mimic3 records, patient-clustered
+    metric               unadapted - BM25              cross - BM25                own - BM25
+    MRR           -0.2753*[-0.302,-0.250]   -0.1127*[-0.141,-0.086]   -0.0514*[-0.081,-0.024]
+    recall@1      -0.2630*[-0.294,-0.234]   -0.1210*[-0.154,-0.090]   -0.0730*[-0.107,-0.041]
+    recall@5      -0.2830*[-0.316,-0.251]   -0.0930*[-0.126,-0.058]   -0.0100 [-0.044,+0.025]
+    recall@10     -0.2840*[-0.317,-0.251]   -0.0800*[-0.114,-0.045]   +0.0140 [-0.022,+0.050]
+
+[11:21:04]   scoring BM25 on mimic4 (1,000 documents)
+  mimic4        0.4773     0.2163    0.3939    0.4214        0.6160     0.3740    0.5890    0.6110
+
+    every model minus BM25 on mimic4 records, patient-clustered
+    metric               unadapted - BM25              cross - BM25                own - BM25
+    MRR           -0.2610*[-0.287,-0.235]   -0.0835*[-0.109,-0.059]   -0.0559*[-0.079,-0.032]
+    recall@1      -0.2620*[-0.293,-0.233]   -0.1000*[-0.128,-0.072]   -0.0720*[-0.100,-0.044]
+    recall@5      -0.2580*[-0.289,-0.228]   -0.0620*[-0.093,-0.034]   -0.0390*[-0.065,-0.012]
+    recall@10     -0.2420*[-0.273,-0.212]   -0.0270 [-0.058,+0.004]   -0.0050 [-0.034,+0.025]
+
+
+========================================================================================================
+READING IT
+========================================================================================================
+
+  Clustering: compare the two interval columns. 'width x' above 1 means the
+  patient-clustered interval is wider, which is the expected direction. A
+  contrast starred by query but not by patient does not survive the correction
+  and must be reported as such. Report the clustered intervals as primary and
+  say so in the Methods; the companion acuity study already does this.
+
+  BM25: it is a floor, not a competitor. If the adapted encoder sits above it,
+  adaptation is buying something a bag of words does not already have. If BM25
+  sits near the adapted models, the retrieval task is largely lexical and the
+  deployment claims need rewriting around that. Either way the number belongs in
+  the manuscript, because both companion studies report it and its absence is
+  the first thing a reviewer of those papers will look for.
+
+wrote /Users/yngve/projects/paper21e_results/robust/mpnet/seed46_robust.json

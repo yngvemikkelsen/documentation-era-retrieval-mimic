@@ -1,0 +1,10 @@
+=== A1: paper21c_crossover_v6.py, train seed 42, transformers 5.23.0
+=== A2: paper21c_crossover_v6.py, train seed 42, transformers 5.23.0
+=== B: paper21c_crossover_v6.py, train seed 43, transformers 5.24.0
+=== C: paper21c_crossover_v7.py, train seed 42, transformers current
+=== results (step 0 and step 250 compared)
+  A1_vs_A2: REPRODUCTION FAILED: 2 of 4 arrays differ
+  A1_vs_v8_manuscript: REPRODUCTION FAILED: 2 of 4 arrays differ
+  B_vs_seed43_manuscript: REPRODUCTION FAILED: 2 of 4 arrays differ
+  C_vs_this_morning: REPRODUCTION FAILED: 2 of 4 arrays differ
+Send /Users/yngve/projects/paper21e_results/reprodiag2/summary.txt

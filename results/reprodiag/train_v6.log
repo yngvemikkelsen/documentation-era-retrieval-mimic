@@ -1,0 +1,72 @@
+[17:13:09] query convention imported from /Users/yngve/projects/paper9/two_site.py
+[17:13:09] split/query seed 42; train seed 42; training-note sample seed 42
+[17:13:09] device mps; 1 cell(s): contrastive on mimic3
+[17:13:09] building cohort with a patient-level split
+[17:13:10]   took subject_id from cohort.csv; notes.parquet already had the rest
+[17:13:11]   --mimic4-min-year 2013 via 'year_group': dropped 10,852 of 89,781 notes
+[17:13:11]   mimic3: 41,127 patients -> 15,912 eval notes, 36,814 held out for training
+[17:13:11]   mimic4: 22,407 patients -> 7,801 eval notes, 18,402 held out for training
+[17:14:21]   mimic3: 1,000 pairs, median query 36 words, hash d41e315d7916e8ad
+[17:15:52]   mimic4: 1,000 pairs, median query 36 words, hash 6e76c93baa02ca7b
+
+  QUERY PREVIEW — if these are boilerplate the run is worthless
+  --- mimic3 ---
+    Respiratory Failure/Post-Obstructive PNA: The patient was transferred to [**Hospital1 18**] OMED on [**8-14**]. Bronchoscopy showed obstruct
+    Patient was admitted to trauma service from the ER on [** **] with a small bowel obstruction. She was taken to the OR the evening of [**7-24
+    He was started on dopamine which was converted to levaphed and vasopression. There he was noted to have 300cc of read NG output.
+  --- mimic4 ---
+    # PEA arrest: The patient was initially in asystole and then in PEA, and is s/p 2 rounds of epi and ~5 minutes of chest compressions.
+    Ms is a year old female with a history of severe eating disorder, anxiety, and hypothyroidism who presents after intentional overdose. Accor
+    You were also found to have an abnormality in the aorta. It remained stable and has likely been present for a long time.
+
+[17:15:52] evaluating the unadapted baseline (shared by every cell)
+W1125 17:16:02.730000 88137 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9229.57it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2015 > 512). Running this sequence through the model will result in indexing errors
+[17:21:47]   step     0  mimic3  MRR@10 = 0.1642  [0.1450, 0.1832]
+[17:21:47]   step     0  mimic4  MRR@10 = 0.2163  [0.1949, 0.2384]
+[17:21:47] 
+[17:21:47] ========================================================================
+[17:21:47] CELL: contrastive trained on mimic3, tested on mimic3, mimic4
+[17:21:47] ========================================================================
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 19046.75it/s]
+[17:21:48]     building training pairs from 18,000 held-out notes
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1977 > 512). Running this sequence through the model will result in indexing errors
+[17:29:16]     17,987 training pairs retained
+[17:29:16]     374 steps per epoch; 250 steps is 0.7 epochs
+[17:29:21]     train     1  loss 4.2311  in-batch acc 0.104  3,582 tok/s
+[17:30:19]     train    25  loss 3.1840  in-batch acc 0.188  6,729 tok/s
+[17:31:20]     train    50  loss 2.6477  in-batch acc 0.333  6,855 tok/s
+[17:32:17]     train    75  loss 2.6805  in-batch acc 0.250  7,009 tok/s
+[17:33:18]     train   100  loss 2.5830  in-batch acc 0.333  7,005 tok/s
+[17:34:17]     train   125  loss 2.2310  in-batch acc 0.396  7,016 tok/s
+[17:35:12]     train   150  loss 2.5216  in-batch acc 0.271  7,130 tok/s
+[17:36:07]     train   175  loss 2.5779  in-batch acc 0.271  7,196 tok/s
+[17:37:03]     train   200  loss 2.5800  in-batch acc 0.333  7,246 tok/s
+[17:37:43]     train   225  loss 2.3541  in-batch acc 0.438  7,501 tok/s
+[17:38:13]     train   250  loss 1.9820  in-batch acc 0.417  7,868 tok/s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  6.45it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  6.44it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8588.69it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2015 > 512). Running this sequence through the model will result in indexing errors
+[17:41:08]     step   250  mimic3  MRR@10 = 0.3084  [0.2828, 0.3330]
+[17:41:08]     step   250  mimic4  MRR@10 = 0.3622  [0.3367, 0.3875]
+[17:41:08]     gradient clipping engaged on 250 of 250 steps (100.0%); largest norm seen 47.18 against a limit of 1
+[17:41:08]   cell done in 0.32 h, 5,934 tok/s -> cell_contrastive_mimic3.npz
+
+==============================================================================
+PAPER 21c — THE 2x2
+==============================================================================
+
+------------------------------------------------------------------------------
+CONTRASTIVE
+------------------------------------------------------------------------------
+
+  trained on mimic3:  MRR@10 by step
+         0     mimic3 0.1642 [0.145,0.183]   mimic4 0.2163 [0.195,0.238]
+       250     mimic3 0.3084 [0.283,0.333]   mimic4 0.3622 [0.337,0.388]
+
+  only the mimic3 cell is present; the within-era difference needs both and is not computed
+
+  all requested cells completed
+
+  per-query ranks and summaries in /Users/yngve/projects/paper21e_diag_v6

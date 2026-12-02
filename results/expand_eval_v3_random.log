@@ -1,0 +1,121 @@
+Installed 44 packages in 485ms
+[23:41:12] GATE 1: cells and checkpoints
+[23:41:13]   32 models; 54,573 distinct training notes across cells
+[23:41:13] building the evaluation data (same draw as the cells)
+[23:41:15]   took subject_id from cohort.csv; notes.parquet already had the rest
+[23:41:15]   --mimic4-min-year 2013 via 'year_group': dropped 10,852 of 89,781 notes
+[23:41:16]   mimic3: 41,127 patients -> 15,912 eval notes, 36,814 held out for training
+[23:41:16]   mimic4: 22,407 patients -> 7,801 eval notes, 18,402 held out for training
+[23:43:14]   GATE 2: mimic3 queries rebuilt, hash d41e315d7916e8ad matches every cell
+[23:45:47]   GATE 2: mimic4 queries rebuilt, hash 6e76c93baa02ca7b matches every cell
+[23:45:47]   large pools per era: [2500, 5000, 5801] (distractors per era up to 4,801)
+[23:45:47] radiology queries (item 5)
+[23:46:01]   mimic3: 1,000 queries from 9,465 eligible admissions; 35.7% had copied text removed (median 0.00% of the summary); GATE 4 passed
+[23:46:03]   mimic4: 1,000 queries from 4,326 eligible admissions; 51.2% had copied text removed (median 0.26% of the summary); GATE 4 passed
+[23:46:03] GATE 3: none of 16,248 scored notes is in any training sample
+[23:46:12] read 32 models' stored score matrices (no encoding)
+[23:46:16] GATE 5: prim_own against the runner's stored ranks
+[23:46:16]   passed; 0 rank differences, all at near-ties (|score gap| <= 1e-06)
+[23:46:16] BM25 under the same protocol, and the hybrid
+[23:46:34]   GATE 6: the two BM25 implementations agree on every query (ties aside)
+[23:47:09] GATE 7: optimistic ranks equal the v2 ranks in all 592 conditions; 42 dense large-pool conditions not recomputed (scores stored at half precision)
+[23:47:09] contrasts
+
+====================================================================================================
+D ACROSS TRAINING SEEDS (mean, between-run 95% CI, runs positive/negative)
+====================================================================================================
+  mpnet         prim_mixed          MRR +0.0663 [+0.0523,+0.0804] 6/0  recall@10 +0.0875 [+0.0749,+0.1001] 6/0  w* 0.170 [0.126,0.214]
+  mpnet         prim_own            MRR +0.0599 [+0.0456,+0.0742] 6/0  recall@10 +0.0788 [+0.0627,+0.0950] 6/0  w* 0.199 [0.126,0.273]
+  mpnet         rad_mixed           MRR -0.0125 [-0.0244,-0.0007] 0/6  recall@10 -0.0208 [-0.0355,-0.0061] 1/5
+  mpnet         rad_mixed_excl      MRR -0.0128 [-0.0201,-0.0055] 0/6  recall@10 -0.0091 [-0.0264,+0.0082] 2/4
+  mpnet         rad_own             MRR -0.0176 [-0.0346,-0.0006] 1/5  recall@10 -0.0265 [-0.0441,-0.0089] 0/6
+  mpnet         rad_own_excl        MRR -0.0136 [-0.0250,-0.0022] 0/6  recall@10 -0.0145 [-0.0358,+0.0067] 2/4
+  e5            prim_mixed          MRR +0.0732 [+0.0564,+0.0900] 6/0  recall@10 +0.0867 [+0.0711,+0.1022] 6/0  w* 0.203 [0.135,0.271]
+  e5            prim_own            MRR +0.0670 [+0.0508,+0.0832] 6/0  recall@10 +0.0730 [+0.0597,+0.0863] 6/0  w* 0.268 [0.220,0.316]
+  e5            rad_mixed           MRR -0.0072 [-0.0197,+0.0052] 2/4  recall@10 -0.0098 [-0.0347,+0.0151] 2/4  w* 0.373 [-0.677,1.423]
+  e5            rad_mixed_excl      MRR -0.0031 [-0.0104,+0.0043] 3/3  recall@10 -0.0162 [-0.0294,-0.0031] 1/5
+  e5            rad_own             MRR -0.0113 [-0.0271,+0.0045] 1/5  recall@10 -0.0152 [-0.0453,+0.0149] 2/4  w* 0.550 [-0.549,1.649]
+  e5            rad_own_excl        MRR -0.0096 [-0.0205,+0.0013] 1/5  recall@10 -0.0187 [-0.0323,-0.0052] 1/5
+  bm25          prim_mixed          MRR -0.0022 [-0.0166,+0.0123] 3/3  recall@10 -0.0033 [-0.0166,+0.0099] 1/4  w* 0.625 [nan,nan]
+  bm25          prim_own            MRR -0.0030 [-0.0175,+0.0116] 4/2  recall@10 -0.0045 [-0.0186,+0.0096] 3/3  w* 0.125 [nan,nan]
+  bm25          rad_mixed           MRR -0.0013 [-0.0108,+0.0082] 3/3  recall@10 -0.0032 [-0.0225,+0.0161] 3/3
+  bm25          rad_mixed_excl      MRR -0.0020 [-0.0110,+0.0070] 3/3  recall@10 -0.0024 [-0.0174,+0.0125] 2/4
+  bm25          rad_own             MRR -0.0007 [-0.0113,+0.0099] 3/3  recall@10 -0.0017 [-0.0165,+0.0132] 2/4
+  bm25          rad_own_excl        MRR -0.0017 [-0.0114,+0.0080] 3/3  recall@10 -0.0029 [-0.0141,+0.0083] 1/5
+  hybrid_mpnet  prim_mixed          MRR +0.0476 [+0.0288,+0.0664] 6/0  recall@10 +0.0720 [+0.0634,+0.0806] 6/0  w* 0.083 [-0.087,0.254]
+  hybrid_mpnet  prim_own            MRR +0.0436 [+0.0258,+0.0613] 6/0  recall@10 +0.0458 [+0.0286,+0.0631] 6/0  w* 0.184 [0.059,0.308]
+  hybrid_mpnet  rad_mixed           MRR -0.0183 [-0.0281,-0.0086] 0/6  recall@10 -0.0250 [-0.0421,-0.0079] 0/6
+  hybrid_mpnet  rad_mixed_excl      MRR -0.0123 [-0.0209,-0.0036] 0/6  recall@10 -0.0120 [-0.0343,+0.0103] 2/4
+  hybrid_mpnet  rad_own             MRR -0.0209 [-0.0336,-0.0081] 0/6  recall@10 -0.0297 [-0.0448,-0.0145] 0/6
+  hybrid_mpnet  rad_own_excl        MRR -0.0128 [-0.0246,-0.0011] 0/6  recall@10 -0.0203 [-0.0437,+0.0030] 1/5
+  hybrid_e5     prim_mixed          MRR +0.0513 [+0.0362,+0.0664] 6/0  recall@10 +0.0632 [+0.0485,+0.0778] 6/0  w* 0.076 [0.020,0.132]
+  hybrid_e5     prim_own            MRR +0.0385 [+0.0270,+0.0499] 6/0  recall@10 +0.0538 [+0.0369,+0.0708] 6/0  w* 0.156 [0.076,0.235]
+  hybrid_e5     rad_mixed           MRR +0.0010 [-0.0113,+0.0134] 2/4  recall@10 +0.0048 [-0.0073,+0.0169] 5/1  w* 0.287 [-0.180,0.754]
+  hybrid_e5     rad_mixed_excl      MRR -0.0055 [-0.0141,+0.0030] 2/4  recall@10 +0.0057 [-0.0023,+0.0136] 5/1  w* 0.305 [nan,nan]
+  hybrid_e5     rad_own             MRR -0.0023 [-0.0158,+0.0112] 2/4  recall@10 -0.0010 [-0.0133,+0.0113] 4/2  w* 0.258 [0.152,0.364]
+  hybrid_e5     rad_own_excl        MRR -0.0074 [-0.0168,+0.0020] 2/4  recall@10 -0.0063 [-0.0237,+0.0111] 2/4
+
+  POOLED ARM: runs in which the historical-era encoder >= pooled on both eras
+    prim_own    MRR 2/6  recall@1 3/6  recall@10 3/6
+    prim_mixed  MRR 0/6  recall@1 0/6  recall@10 0/6
+    rad_own     MRR 4/6  recall@1 2/6  recall@10 4/6
+    rad_mixed   MRR 3/6  recall@1 1/6  recall@10 2/6
+
+  POOL SIZE, seed 42: D (patient-clustered 95% CI)
+    bm25      2,500 per era  MRR +0.0077 [+0.0014,+0.0137]  recall@10 +0.0100 [-0.0010,+0.0209]
+    bm25      5,000 per era  MRR +0.0134 [+0.0073,+0.0193]  recall@10 +0.0160 [+0.0050,+0.0279]
+    bm25      5,801 per era  MRR +0.0141 [+0.0081,+0.0198]  recall@10 +0.0210 [+0.0080,+0.0341]
+
+  TIES (contrasts above use the random rule)
+    system        condition       evals    tied  tied<=10 straddle10 mean tied    max
+    bm25          large_2500      8,000   0.00%     0.00%      0.00%       0.0      0
+    bm25          large_5000      8,000   0.00%     0.00%      0.00%       0.0      0
+    bm25          large_5801      8,000   0.00%     0.00%      0.00%       0.0      0
+    bm25          prim_mixed     26,000   0.00%     0.00%      0.00%       0.0      0
+    bm25          prim_own       26,000   0.00%     0.00%      0.00%       0.0      0
+    bm25          rad_mixed      26,000   0.04%     0.00%      0.00%      16.0     16
+    bm25          rad_own        26,000   0.04%     0.00%      0.00%      16.0     16
+    e5            prim_mixed     26,000   0.00%     0.00%      0.00%       1.0      1
+    e5            prim_own       26,000   0.00%     0.00%      0.00%       0.0      0
+    e5            rad_mixed      26,000   0.10%     0.00%      0.00%       1.0      2
+    e5            rad_own        26,000   0.08%     0.00%      0.00%       1.0      2
+    hybrid_e5     prim_mixed     26,000   1.31%     1.25%      0.00%       1.0      1
+    hybrid_e5     prim_own       26,000   1.75%     1.69%      0.01%       1.0      1
+    hybrid_e5     rad_mixed      26,000   0.55%     0.46%      0.00%       1.0      1
+    hybrid_e5     rad_own        26,000   0.95%     0.82%      0.01%       1.0      1
+    hybrid_mpnet  prim_mixed     26,000   1.31%     1.24%      0.01%       1.0      1
+    hybrid_mpnet  prim_own       26,000   1.72%     1.64%      0.01%       1.0      1
+    hybrid_mpnet  rad_mixed      26,000   0.56%     0.45%      0.00%       1.0      1
+    hybrid_mpnet  rad_own        26,000   0.87%     0.74%      0.02%       1.0      1
+    mpnet         prim_mixed     38,000   0.01%     0.00%      0.00%       1.0      1
+    mpnet         prim_own       38,000   0.00%     0.00%      0.00%       1.0      1
+    mpnet         rad_mixed      38,000   0.05%     0.00%      0.00%       1.1      2
+    mpnet         rad_own        38,000   0.05%     0.00%      0.00%       1.1      2
+    D by rule, mean over runs (optimistic / random / pessimistic / expected)
+    bm25          prim_own    MRR -0.0030 / -0.0030 / -0.0030 / -0.0030  recall@10 -0.0045 / -0.0045 / -0.0045 / -0.0045
+    bm25          prim_mixed  MRR -0.0022 / -0.0022 / -0.0022 / -0.0022  recall@10 -0.0033 / -0.0033 / -0.0033 / -0.0033
+    bm25          rad_own     MRR -0.0007 / -0.0007 / -0.0007 / -0.0007  recall@10 -0.0017 / -0.0017 / -0.0017 / -0.0017
+    bm25          rad_mixed   MRR -0.0013 / -0.0013 / -0.0013 / -0.0013  recall@10 -0.0032 / -0.0032 / -0.0032 / -0.0032
+    e5            prim_own    MRR +0.0670 / +0.0670 / +0.0670 / +0.0670  recall@10 +0.0730 / +0.0730 / +0.0730 / +0.0730
+    e5            prim_mixed  MRR +0.0732 / +0.0732 / +0.0732 / +0.0732  recall@10 +0.0867 / +0.0867 / +0.0867 / +0.0867
+    e5            rad_own     MRR -0.0113 / -0.0113 / -0.0113 / -0.0113  recall@10 -0.0152 / -0.0152 / -0.0152 / -0.0152
+    e5            rad_mixed   MRR -0.0072 / -0.0072 / -0.0072 / -0.0072  recall@10 -0.0098 / -0.0098 / -0.0098 / -0.0098
+    hybrid_e5     prim_own    MRR +0.0378 / +0.0385 / +0.0374 / +0.0376  recall@10 +0.0542 / +0.0538 / +0.0538 / +0.0540
+    hybrid_e5     prim_mixed  MRR +0.0512 / +0.0513 / +0.0513 / +0.0513  recall@10 +0.0633 / +0.0632 / +0.0632 / +0.0633
+    hybrid_e5     rad_own     MRR -0.0027 / -0.0023 / -0.0011 / -0.0019  recall@10 -0.0008 / -0.0010 / -0.0012 / -0.0010
+    hybrid_e5     rad_mixed   MRR +0.0007 / +0.0010 / +0.0005 / +0.0006  recall@10 +0.0047 / +0.0048 / +0.0048 / +0.0048
+    hybrid_mpnet  prim_own    MRR +0.0435 / +0.0436 / +0.0437 / +0.0436  recall@10 +0.0460 / +0.0458 / +0.0458 / +0.0459
+    hybrid_mpnet  prim_mixed  MRR +0.0476 / +0.0476 / +0.0478 / +0.0477  recall@10 +0.0717 / +0.0720 / +0.0718 / +0.0718
+    hybrid_mpnet  rad_own     MRR -0.0209 / -0.0209 / -0.0213 / -0.0211  recall@10 -0.0300 / -0.0297 / -0.0298 / -0.0299
+    hybrid_mpnet  rad_mixed   MRR -0.0183 / -0.0183 / -0.0181 / -0.0182  recall@10 -0.0252 / -0.0250 / -0.0250 / -0.0251
+    mpnet         prim_own    MRR +0.0599 / +0.0599 / +0.0599 / +0.0599  recall@10 +0.0788 / +0.0788 / +0.0788 / +0.0788
+    mpnet         prim_mixed  MRR +0.0663 / +0.0663 / +0.0663 / +0.0663  recall@10 +0.0875 / +0.0875 / +0.0875 / +0.0875
+    mpnet         rad_own     MRR -0.0176 / -0.0176 / -0.0176 / -0.0176  recall@10 -0.0265 / -0.0265 / -0.0265 / -0.0265
+    mpnet         rad_mixed   MRR -0.0125 / -0.0125 / -0.0125 / -0.0125  recall@10 -0.0208 / -0.0208 / -0.0208 / -0.0208
+
+  RADIOLOGY QUERIES
+    mimic3: 1,000 queries; 35.7% had copied text removed; median 0.00% of the summary removed; median unigram overlap 0.550; 643 in the exclusion variant
+    mimic4: 1,000 queries; 51.2% had copied text removed; median 0.26% of the summary removed; median unigram overlap 0.571; 488 in the exclusion variant
+
+  TIMING: encoding 0.00 h for 0 texts (0.0000 s per text); total 0.11 h
+[23:47:50] wrote /Users/yngve/projects/paper21e_results/expand_eval_v3_random.json, /Users/yngve/projects/paper21e_results/expand_eval_v3_random.csv and /Users/yngve/projects/paper21e_store

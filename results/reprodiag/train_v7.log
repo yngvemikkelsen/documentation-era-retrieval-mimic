@@ -1,0 +1,61 @@
+[16:41:26] query convention imported from /Users/yngve/projects/paper9/two_site.py
+[16:41:26] split/query seed 42; train seed 42; training-note sample seed 42
+[16:41:26] device mps; 1 cell(s): contrastive on mimic3
+[16:41:26] building cohort with a patient-level split
+[16:41:28]   took subject_id from cohort.csv; notes.parquet already had the rest
+[16:41:29]   --mimic4-min-year 2013 via 'year_group': dropped 10,852 of 89,781 notes
+[16:41:29]   mimic3: 41,127 patients -> 15,912 eval notes, 36,814 held out for training
+[16:41:29]   mimic4: 22,407 patients -> 7,801 eval notes, 18,402 held out for training
+[16:42:41]   mimic3: 1,000 pairs, median query 36 words, hash d41e315d7916e8ad
+[16:44:13]   mimic4: 1,000 pairs, median query 36 words, hash 6e76c93baa02ca7b
+[16:44:13] evaluating the unadapted baseline (shared by every cell)
+W1125 16:44:16.084000 87737 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8269.92it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2015 > 512). Running this sequence through the model will result in indexing errors
+[16:49:45]   step     0  mimic3  MRR@10 = 0.1642  [0.1450, 0.1832]
+[16:49:45]   step     0  mimic4  MRR@10 = 0.2163  [0.1949, 0.2384]
+[16:49:45] 
+[16:49:45] ========================================================================
+[16:49:45] CELL: contrastive trained on mimic3, tested on mimic3, mimic4
+[16:49:45] ========================================================================
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9373.54it/s]
+[16:49:46]     building training pairs from 18,000 held-out notes
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1977 > 512). Running this sequence through the model will result in indexing errors
+[16:57:15]     17,987 training pairs retained
+[16:57:15]     374 steps per epoch; 250 steps is 0.7 epochs
+[16:57:20]     train     1  loss 4.2311  in-batch acc 0.104  3,676 tok/s
+[16:58:18]     train    25  loss 3.1840  in-batch acc 0.188  6,778 tok/s
+[16:59:19]     train    50  loss 2.6397  in-batch acc 0.333  6,857 tok/s
+[17:00:18]     train    75  loss 2.6887  in-batch acc 0.271  6,920 tok/s
+[17:01:18]     train   100  loss 2.5964  in-batch acc 0.333  6,953 tok/s
+[17:02:18]     train   125  loss 2.2382  in-batch acc 0.375  6,973 tok/s
+[17:03:16]     train   150  loss 2.5461  in-batch acc 0.271  7,023 tok/s
+[17:04:13]     train   175  loss 2.5656  in-batch acc 0.271  7,075 tok/s
+[17:05:13]     train   200  loss 2.6030  in-batch acc 0.333  7,071 tok/s
+[17:06:12]     train   225  loss 2.3632  in-batch acc 0.375  7,083 tok/s
+[17:07:12]     train   250  loss 2.0016  in-batch acc 0.417  7,084 tok/s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.00it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.00it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7936.20it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2015 > 512). Running this sequence through the model will result in indexing errors
+[17:13:01]     step   250  mimic3  MRR@10 = 0.3028  [0.2780, 0.3270]
+[17:13:01]     step   250  mimic4  MRR@10 = 0.3644  [0.3388, 0.3901]
+[17:13:01]     gradient clipping engaged on 250 of 250 steps (100.0%); largest norm seen 47.55 against a limit of 1
+[17:13:01]   cell done in 0.39 h, 4,467 tok/s -> cell_contrastive_mimic3.npz
+
+==============================================================================
+PAPER 21c — THE 2x2
+==============================================================================
+
+------------------------------------------------------------------------------
+CONTRASTIVE
+------------------------------------------------------------------------------
+
+  trained on mimic3:  MRR@10 by step
+         0     mimic3 0.1642 [0.145,0.183]   mimic4 0.2163 [0.195,0.238]
+       250     mimic3 0.3028 [0.278,0.327]   mimic4 0.3644 [0.339,0.390]
+
+  only the mimic3 cell is present; the within-era difference needs both and is not computed
+
+  all requested cells completed
+
+  per-query ranks and summaries in /Users/yngve/projects/paper21e_diag_v7

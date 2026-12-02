@@ -1,0 +1,5 @@
+  step     0  mimic3               identical
+  step     0  mimic4               identical
+  step   250  mimic3               DIFFERENT  (183 queries, max |diff| 0.750000)
+  step   250  mimic4               DIFFERENT  (142 queries, max |diff| 0.800000)
+REPRODUCTION FAILED: 2 of 4 arrays differ

@@ -1,0 +1,106 @@
+{
+ "mimic3": [
+  {
+   "step": "1 discharge summary category",
+   "rows": 59652,
+   "admissions": 52726
+  },
+  {
+   "step": "2 not flagged as error",
+   "rows": 59652,
+   "admissions": 52726
+  },
+  {
+   "step": "3 linked to an admission",
+   "rows": 59652,
+   "admissions": 52726
+  },
+  {
+   "step": "4 one per admission (longest)",
+   "rows": 52726,
+   "admissions": 52726
+  },
+  {
+   "step": "5 admission present in ADMISSIONS",
+   "rows": 52726,
+   "admissions": 52726
+  },
+  {
+   "step": "6 longest note at least 400 characters",
+   "rows": 52726,
+   "admissions": 52726
+  }
+ ],
+ "mimic4": [
+  {
+   "step": "0 all discharge notes",
+   "rows": 331793,
+   "admissions": 331793
+  },
+  {
+   "step": "1 note_type DS",
+   "rows": 331793,
+   "admissions": 331793
+  },
+  {
+   "step": "2 linked to an admission",
+   "rows": 331793,
+   "admissions": 331793
+  },
+  {
+   "step": "3 one per admission (longest)",
+   "rows": 331793,
+   "admissions": 331793
+  },
+  {
+   "step": "4 admission present in admissions",
+   "rows": 331732,
+   "admissions": 331732
+  },
+  {
+   "step": "5 admission has an ICU stay",
+   "rows": 65323,
+   "admissions": 65323
+  },
+  {
+   "step": "6 real-year lower bound after 2012",
+   "rows": 37056,
+   "admissions": 37056
+  },
+  {
+   "step": "7 longest note at least 400 characters",
+   "rows": 37055,
+   "admissions": 37055
+  },
+  {
+   "step": "8 anchor_year_group 2014 or later",
+   "rows": 26203,
+   "admissions": 26203
+  }
+ ],
+ "checks": {
+  "mimic3_cohort_admissions": 52726,
+  "mimic3_step5_equals_cohort": true,
+  "mimic3_in_cohort_not_step5": 0,
+  "mimic3_in_step5_not_cohort": 0,
+  "mimic3_final_without_icu_stay": 786,
+  "mimic4_cohort_admissions": 37056,
+  "mimic4_step6_equals_cohort": true,
+  "mimic4_in_cohort_not_step6": 0,
+  "mimic4_in_step6_not_cohort": 0,
+  "mimic4_cohort_min_real_year_lower": 2013.0,
+  "mimic4_cohort_n_lower_at_or_before_2012": 0,
+  "mimic4_cohort_by_band": {
+   "2008 - 2010": 6557,
+   "2011 - 2013": 4295,
+   "2014 - 2016": 14316,
+   "2017 - 2019": 11888
+  },
+  "mimic4_step7_min_lower_by_band": {
+   "2008 - 2010": 2013.0,
+   "2011 - 2013": 2013.0,
+   "2014 - 2016": 2014.0,
+   "2017 - 2019": 2017.0
+  }
+ }
+}
