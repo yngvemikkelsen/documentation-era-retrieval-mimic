@@ -1,0 +1,30 @@
+{
+ "workdir": "/Users/yngve/projects/paper21e_m3split_seed47",
+ "exit": 0,
+ "cells": {
+  "cell_contrastive_mimic3_carevue.npz:mimic3_carevue": {
+   "train_on": "mimic3_carevue",
+   "other_era_notes": 0,
+   "contaminated": 0,
+   "query_indices": []
+  },
+  "cell_contrastive_mimic3_carevue.npz:mimic3_metavision": {
+   "train_on": "mimic3_carevue",
+   "other_era_notes": 8000,
+   "contaminated": 0,
+   "query_indices": []
+  },
+  "cell_contrastive_mimic3_metavision.npz:mimic3_carevue": {
+   "train_on": "mimic3_metavision",
+   "other_era_notes": 8000,
+   "contaminated": 0,
+   "query_indices": []
+  },
+  "cell_contrastive_mimic3_metavision.npz:mimic3_metavision": {
+   "train_on": "mimic3_metavision",
+   "other_era_notes": 0,
+   "contaminated": 0,
+   "query_indices": []
+  }
+ }
+}

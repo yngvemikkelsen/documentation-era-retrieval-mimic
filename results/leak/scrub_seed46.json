@@ -1,0 +1,30 @@
+{
+ "workdir": "/Users/yngve/projects/paper21e_scrub_seed46",
+ "exit": 0,
+ "cells": {
+  "cell_contrastive_mimic3_scrubbed.npz:mimic3": {
+   "train_on": "mimic3",
+   "other_era_notes": 0,
+   "contaminated": 0,
+   "query_indices": []
+  },
+  "cell_contrastive_mimic3_scrubbed.npz:mimic4": {
+   "train_on": "mimic3",
+   "other_era_notes": 18000,
+   "contaminated": 0,
+   "query_indices": []
+  },
+  "cell_contrastive_mimic4_scrubbed.npz:mimic3": {
+   "train_on": "mimic4",
+   "other_era_notes": 18000,
+   "contaminated": 0,
+   "query_indices": []
+  },
+  "cell_contrastive_mimic4_scrubbed.npz:mimic4": {
+   "train_on": "mimic4",
+   "other_era_notes": 0,
+   "contaminated": 0,
+   "query_indices": []
+  }
+ }
+}
