@@ -1,0 +1,116 @@
+======================================================================================================
+BASELINE CHECK — step 0 must be identical in both cells
+======================================================================================================
+  mimic3: n=1,000  MRR 0.1876  identical
+  mimic4: n=1,000  MRR 0.2435  identical
+
+======================================================================================================
+mimic3 RECORDS — MRR
+======================================================================================================
+  b = adapted on mimic3 minus unadapted
+  c = adapted on mimic4 minus unadapted   <- answers help or harm
+  d = adapted on mimic3 minus adapted on mimic4
+
+    dose                        b                        c                        d   b-(c+d)
+     250  +0.1096*[+0.091,+0.129]  +0.0976*[+0.080,+0.117]  +0.0120 [-0.006,+0.029]   0.00e+00
+     500  +0.1370*[+0.117,+0.157]  +0.1053*[+0.087,+0.125]  +0.0317*[+0.014,+0.049]   0.00e+00
+   1,000  +0.1844*[+0.162,+0.208]  +0.1264*[+0.106,+0.147]  +0.0581*[+0.038,+0.078]   0.00e+00
+   2,500  +0.1992*[+0.176,+0.224]  +0.1407*[+0.119,+0.163]  +0.0585*[+0.038,+0.081]   0.00e+00
+
+  c in recall terms — adapted on mimic4 minus unadapted, on mimic3 records
+    dose                 recall@1                 recall@3                 recall@5                recall@10
+     250  +0.0710*[+0.050,+0.094]  +0.1230*[+0.098,+0.150]  +0.1370*[+0.111,+0.164]  +0.1470*[+0.118,+0.175]
+     500  +0.0780*[+0.056,+0.100]  +0.1430*[+0.115,+0.171]  +0.1400*[+0.114,+0.168]  +0.1410*[+0.110,+0.171]
+   1,000  +0.0960*[+0.072,+0.120]  +0.1520*[+0.127,+0.178]  +0.1690*[+0.141,+0.198]  +0.1760*[+0.147,+0.205]
+   2,500  +0.1160*[+0.091,+0.141]  +0.1520*[+0.124,+0.180]  +0.1730*[+0.143,+0.203]  +0.2000*[+0.168,+0.231]
+
+  d in recall terms — the shortfall, on mimic3 records
+    dose                 recall@1                 recall@3                 recall@5                recall@10
+     250  -0.0020 [-0.024,+0.020]  +0.0250 [-0.001,+0.049]  +0.0200 [-0.006,+0.047]  +0.0400*[+0.014,+0.067]
+     500  +0.0190 [-0.003,+0.041]  +0.0170 [-0.009,+0.042]  +0.0550*[+0.029,+0.079]  +0.0580*[+0.032,+0.085]
+   1,000  +0.0460*[+0.022,+0.070]  +0.0660*[+0.040,+0.093]  +0.0740*[+0.049,+0.100]  +0.0850*[+0.058,+0.112]
+   2,500  +0.0420*[+0.016,+0.070]  +0.0780*[+0.050,+0.107]  +0.0880*[+0.061,+0.115]  +0.0770*[+0.050,+0.107]
+
+  levels on mimic3 records, for scale
+    dose           model       MRR       r@1       r@3       r@5      r@10
+       0       unadapted    0.1876    0.1300    0.2080    0.2600    0.3490
+     250 on mimic3 (own)    0.2972    0.1990    0.3560    0.4170    0.5360
+     250on mimic4 (cross)    0.2852    0.2010    0.3310    0.3970    0.4960
+     500 on mimic3 (own)    0.3246    0.2270    0.3680    0.4550    0.5480
+     500on mimic4 (cross)    0.2929    0.2080    0.3510    0.4000    0.4900
+   1,000 on mimic3 (own)    0.3720    0.2720    0.4260    0.5030    0.6100
+   1,000on mimic4 (cross)    0.3140    0.2260    0.3600    0.4290    0.5250
+   2,500 on mimic3 (own)    0.3868    0.2880    0.4380    0.5210    0.6260
+   2,500on mimic4 (cross)    0.3283    0.2460    0.3600    0.4330    0.5490
+
+======================================================================================================
+mimic4 RECORDS — MRR
+======================================================================================================
+  b = adapted on mimic4 minus unadapted
+  c = adapted on mimic3 minus unadapted   <- answers help or harm
+  d = adapted on mimic4 minus adapted on mimic3
+
+    dose                        b                        c                        d   b-(c+d)
+     250  +0.1294*[+0.108,+0.152]  +0.0900*[+0.069,+0.110]  +0.0394*[+0.023,+0.057]   0.00e+00
+     500  +0.1459*[+0.123,+0.169]  +0.1040*[+0.083,+0.125]  +0.0418*[+0.026,+0.059]   0.00e+00
+   1,000  +0.1641*[+0.141,+0.187]  +0.1420*[+0.121,+0.164]  +0.0221*[+0.003,+0.040]   0.00e+00
+   2,500  +0.1860*[+0.163,+0.210]  +0.1547*[+0.132,+0.177]  +0.0313*[+0.013,+0.050]   0.00e+00
+
+  c in recall terms — adapted on mimic3 minus unadapted, on mimic4 records
+    dose                 recall@1                 recall@3                 recall@5                recall@10
+     250  +0.0710*[+0.047,+0.095]  +0.1020*[+0.073,+0.129]  +0.1230*[+0.096,+0.150]  +0.1320*[+0.104,+0.160]
+     500  +0.0830*[+0.058,+0.107]  +0.1140*[+0.085,+0.141]  +0.1380*[+0.109,+0.167]  +0.1530*[+0.126,+0.180]
+   1,000  +0.1190*[+0.093,+0.145]  +0.1590*[+0.130,+0.186]  +0.1690*[+0.141,+0.197]  +0.1870*[+0.160,+0.214]
+   2,500  +0.1320*[+0.104,+0.159]  +0.1770*[+0.147,+0.207]  +0.1820*[+0.153,+0.211]  +0.1940*[+0.165,+0.223]
+
+  d in recall terms — the shortfall, on mimic4 records
+    dose                 recall@1                 recall@3                 recall@5                recall@10
+     250  +0.0450*[+0.022,+0.069]  +0.0310*[+0.008,+0.055]  +0.0240*[+0.004,+0.044]  +0.0260*[+0.006,+0.048]
+     500  +0.0530*[+0.031,+0.076]  +0.0380*[+0.016,+0.061]  +0.0170 [-0.005,+0.039]  +0.0190 [-0.004,+0.042]
+   1,000  +0.0270*[+0.002,+0.051]  +0.0170 [-0.007,+0.040]  +0.0280*[+0.004,+0.053]  +0.0160 [-0.006,+0.039]
+   2,500  +0.0310*[+0.007,+0.056]  +0.0260*[+0.003,+0.050]  +0.0450*[+0.022,+0.069]  +0.0230 [+0.000,+0.047]
+
+  levels on mimic4 records, for scale
+    dose           model       MRR       r@1       r@3       r@5      r@10
+       0       unadapted    0.2435    0.1790    0.2760    0.3250    0.4070
+     250on mimic3 (cross)    0.3335    0.2500    0.3780    0.4480    0.5390
+     250 on mimic4 (own)    0.3729    0.2950    0.4090    0.4720    0.5650
+     500on mimic3 (cross)    0.3476    0.2620    0.3900    0.4630    0.5600
+     500 on mimic4 (own)    0.3894    0.3150    0.4280    0.4800    0.5790
+   1,000on mimic3 (cross)    0.3855    0.2980    0.4350    0.4940    0.5940
+   1,000 on mimic4 (own)    0.4076    0.3250    0.4520    0.5220    0.6100
+   2,500on mimic3 (cross)    0.3982    0.3110    0.4530    0.5070    0.6010
+   2,500 on mimic4 (own)    0.4295    0.3420    0.4790    0.5520    0.6240
+
+======================================================================================================
+READING IT
+======================================================================================================
+
+  Read c first. c is the answer to whether cross-era adaptation helps or harms.
+
+  c > 0 and its interval above zero: adaptation on the other era improves
+  retrieval on these records. There is no backward-compatibility failure, and d
+  is the gain forgone rather than a loss incurred.
+
+  c < 0 and its interval below zero: adaptation on the other era makes these
+  records harder to retrieve than doing nothing. That is a real degradation.
+
+  c straddling zero: the data cannot separate help from harm at that dose.
+
+  Then read c down the dose column. A c that shrinks towards zero as the dose
+  grows means the margin is being consumed, and an encoder starting closer to
+  clinical text could show c < 0. A c that holds means the claim is stable over
+  the range tested. This is a proxy for encoder distance, not a substitute for
+  running a near encoder: dose also changes how far the model has specialised to
+  one era, so it bounds the claim rather than settling it.
+
+  Then compare the MRR and recall@10 columns for the same contrast. Present in
+  MRR and absent at recall@10 means a reordering inside the retrieved set, which
+  a top-10 context window or a cross-encoder reranker would absorb. Present at
+  recall@10 means documents leave the retrieved set, and no later stage recovers
+  them.
+
+  b-(c+d) is an arithmetic check and must be at machine precision. Anything
+  larger means the three contrasts were not computed on the same queries.
+
+wrote /Users/yngve/projects/paper21e_results/contrasts/pubmed_seed46_margin.json

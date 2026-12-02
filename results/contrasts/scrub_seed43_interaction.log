@@ -1,0 +1,41 @@
+  checkpoints in both cells: [250, 500, 1000, 2500]
+  reporting step 2,500
+
+====================================================================================================
+CELL MEANS, THE ASYMMETRY D AND THE INTERACTION I
+====================================================================================================
+  M_xy is the model trained on era x, scored on era y records
+
+  metric         M_ee    M_le    M_el    M_ll              d(earlier)                d(later)
+  MRR          0.3732  0.2954  0.3952  0.4187 +0.0778*[+0.057,+0.098] +0.0235*[+0.003,+0.044]
+  recall@1     0.2730  0.2150  0.3090  0.3290 +0.0580*[+0.033,+0.084] +0.0200 [-0.005,+0.047]
+  recall@5     0.5090  0.4070  0.5070  0.5440 +0.1020*[+0.072,+0.131] +0.0370*[+0.011,+0.063]
+  recall@10    0.6230  0.4890  0.6000  0.6360 +0.1340*[+0.104,+0.164] +0.0360*[+0.011,+0.062]
+
+====================================================================================================
+THE TWO COMBINED QUANTITIES
+====================================================================================================
+  D = d(earlier) - d(later)   difference in the matched-era advantages
+  I = d(earlier) + d(later)   conventional training-era by evaluation-era interaction
+
+  metric                                  D                             I
+  MRR             +0.0543*[+0.0252,+0.0822]     +0.1013*[+0.0724,+0.1286]
+  recall@1        +0.0380*[+0.0020,+0.0750]     +0.0780*[+0.0420,+0.1140]
+  recall@5        +0.0650*[+0.0270,+0.1040]     +0.1390*[+0.0990,+0.1780]
+  recall@10       +0.0980*[+0.0610,+0.1370]     +0.1700*[+0.1320,+0.2090]
+
+====================================================================================================
+READING IT
+====================================================================================================
+
+  A star marks an interval that excludes zero.
+
+  I excluding zero means the design shows a training-era by evaluation-era
+  interaction. D excluding zero means the two matched-era advantages are also
+  unequal in magnitude. The second does not follow from the first, and the
+  manuscript's directional claim rests on D.
+
+  These intervals are query-level. Say so wherever they are reported, because
+  the primary contrasts in the manuscript are patient-clustered.
+
+  wrote /Users/yngve/projects/paper21e_results/contrasts/scrub_seed43_interaction.json
