@@ -1,0 +1,12 @@
+  training sample: not stored in both cells, not compared
+  step     0  mimic3               identical  MRR old 0.1642 new 0.1642 diff +0.0000
+  step     0  mimic4               identical  MRR old 0.2163 new 0.2163 diff +0.0000
+  step   250  mimic3               DIFFERENT  MRR old 0.2770 new 0.2809 diff +0.0038  (186 queries, max |diff| 0.833333)
+  step   250  mimic4               DIFFERENT  MRR old 0.3809 new 0.3864 diff +0.0055  (176 queries, max |diff| 0.875000)
+  step   500  mimic3               DIFFERENT  MRR old 0.2865 new 0.2906 diff +0.0040  (186 queries, max |diff| 0.800000)
+  step   500  mimic4               DIFFERENT  MRR old 0.3954 new 0.3974 diff +0.0020  (151 queries, max |diff| 0.666667)
+  step  1000  mimic3               DIFFERENT  MRR old 0.3061 new 0.3061 diff -0.0000  (218 queries, max |diff| 0.666667)
+  step  1000  mimic4               DIFFERENT  MRR old 0.4051 new 0.4090 diff +0.0039  (190 queries, max |diff| 0.750000)
+  step  2500  mimic3               DIFFERENT  MRR old 0.3214 new 0.3152 diff -0.0062  (229 queries, max |diff| 1.000000)
+  step  2500  mimic4               DIFFERENT  MRR old 0.4144 new 0.4135 diff -0.0009  (251 queries, max |diff| 0.800000)
+REPRODUCTION FAILED: 8 of 10 arrays differ

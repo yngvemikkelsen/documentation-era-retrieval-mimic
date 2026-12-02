@@ -1,0 +1,61 @@
+====================================================================================================
+ASYMMETRY WITH AN INTERVAL — e5_seed44
+====================================================================================================
+  D = d(mimic3) - d(mimic4), resampled independently per era
+  model intfloat/e5-base-v2
+  min_year 2013   scrub False
+  query hashes match across both cells
+
+  MRR
+    dose   d(earlier)    d(later)           D           95% CI on D   ratio
+     250      +0.0240     +0.0243    -0.0003      [-0.0248,+0.0229]    0.99
+     500      +0.0748     +0.0220    +0.0528*     [+0.0256,+0.0799]    3.40
+   1,000      +0.0668     +0.0235    +0.0433*     [+0.0148,+0.0743]    2.84
+   2,500      +0.0674     +0.0241    +0.0433*     [+0.0137,+0.0728]    2.79
+
+  recall@1
+    dose   d(earlier)    d(later)           D           95% CI on D   ratio
+     250      +0.0130     +0.0260    -0.0130      [-0.0450,+0.0160]    0.50
+     500      +0.0620     +0.0230    +0.0390*     [+0.0040,+0.0710]    2.70
+   1,000      +0.0480     +0.0180    +0.0300      [-0.0070,+0.0670]    2.67
+   2,500      +0.0430     +0.0180    +0.0250      [-0.0120,+0.0650]    2.39
+
+  recall@3
+    dose   d(earlier)    d(later)           D           95% CI on D   ratio
+     250      +0.0270     +0.0340    -0.0070      [-0.0410,+0.0260]    0.79
+     500      +0.0820     +0.0160    +0.0660*     [+0.0280,+0.1040]    5.12
+   1,000      +0.0790     +0.0230    +0.0560*     [+0.0180,+0.0940]    3.43
+   2,500      +0.1080     +0.0310    +0.0770*     [+0.0380,+0.1180]    3.48
+
+  recall@5
+    dose   d(earlier)    d(later)           D           95% CI on D   ratio
+     250      +0.0170     +0.0140    +0.0030      [-0.0310,+0.0360]    1.21
+     500      +0.0790     +0.0140    +0.0650*     [+0.0310,+0.1000]    5.64
+   1,000      +0.0830     +0.0490    +0.0340      [-0.0020,+0.0710]    1.69
+   2,500      +0.1000     +0.0300    +0.0700*     [+0.0300,+0.1100]    3.33
+
+  recall@10
+    dose   d(earlier)    d(later)           D           95% CI on D   ratio
+     250      +0.0460     +0.0130    +0.0330      [-0.0010,+0.0650]    3.54
+     500      +0.1120     +0.0270    +0.0850*     [+0.0480,+0.1240]    4.15
+   1,000      +0.1080     +0.0400    +0.0680*     [+0.0320,+0.1040]    2.70
+   2,500      +0.1110     +0.0490    +0.0620*     [+0.0250,+0.1000]    2.27
+
+====================================================================================================
+READING IT
+====================================================================================================
+
+  The starred rows are the ones that establish an asymmetry. A row where both
+  d values exclude zero but D does not is a row where the two shortfalls are
+  both real and cannot be told apart: report it that way and not as an
+  asymmetry.
+
+  D is wider than either d because it carries two eras' sampling variance and
+  the two estimates are independent, not paired. That width is correct for this
+  claim; narrowing it would need more queries per era, not a different test.
+
+  The ratio column is descriptive only. It has no interval, it is unstable when
+  the denominator is near zero, and it should not be reported as an effect size
+  without the difference beside it.
+
+wrote /Users/yngve/projects/paper21e_results/contrasts/e5_seed44_asym.json

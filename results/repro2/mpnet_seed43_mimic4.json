@@ -1,0 +1,99 @@
+{
+ "old": "/Users/yngve/projects/paper21c_v8_seed43/cell_contrastive_mimic4.npz",
+ "new": "/Users/yngve/projects/paper21e_mpnet_seed43/cell_contrastive_mimic4.npz",
+ "arrays": [
+  {
+   "step": 0,
+   "era": "mimic3",
+   "identical": true,
+   "n_differ": 0,
+   "max_abs_diff": 0.0,
+   "mrr_old": 0.164183730840683,
+   "mrr_new": 0.164183730840683
+  },
+  {
+   "step": 0,
+   "era": "mimic4",
+   "identical": true,
+   "n_differ": 0,
+   "max_abs_diff": 0.0,
+   "mrr_old": 0.21628888954222203,
+   "mrr_new": 0.21628888954222203
+  },
+  {
+   "step": 250,
+   "era": "mimic3",
+   "identical": false,
+   "n_differ": 186,
+   "max_abs_diff": 0.8333333283662796,
+   "mrr_old": 0.2770361119583249,
+   "mrr_new": 0.28085396920144556
+  },
+  {
+   "step": 250,
+   "era": "mimic4",
+   "identical": false,
+   "n_differ": 176,
+   "max_abs_diff": 0.875,
+   "mrr_old": 0.38091031815856696,
+   "mrr_new": 0.38637460389733314
+  },
+  {
+   "step": 500,
+   "era": "mimic3",
+   "identical": false,
+   "n_differ": 186,
+   "max_abs_diff": 0.7999999970197678,
+   "mrr_old": 0.28651746121793986,
+   "mrr_new": 0.29055595319718125
+  },
+  {
+   "step": 500,
+   "era": "mimic4",
+   "identical": false,
+   "n_differ": 151,
+   "max_abs_diff": 0.6666666567325592,
+   "mrr_old": 0.3954376991763711,
+   "mrr_new": 0.39740039759129286
+  },
+  {
+   "step": 1000,
+   "era": "mimic3",
+   "identical": false,
+   "n_differ": 218,
+   "max_abs_diff": 0.6666666567325592,
+   "mrr_old": 0.3061019850075245,
+   "mrr_new": 0.30609484219551086
+  },
+  {
+   "step": 1000,
+   "era": "mimic4",
+   "identical": false,
+   "n_differ": 190,
+   "max_abs_diff": 0.75,
+   "mrr_old": 0.4051412707492709,
+   "mrr_new": 0.40901230239123104
+  },
+  {
+   "step": 2500,
+   "era": "mimic3",
+   "identical": false,
+   "n_differ": 229,
+   "max_abs_diff": 1.0,
+   "mrr_old": 0.3214107152223587,
+   "mrr_new": 0.31521825487911703
+  },
+  {
+   "step": 2500,
+   "era": "mimic4",
+   "identical": false,
+   "n_differ": 251,
+   "max_abs_diff": 0.7999999970197678,
+   "mrr_old": 0.4143968263193965,
+   "mrr_new": 0.41346587394922973
+  }
+ ],
+ "train_sample": "not stored in both cells",
+ "exit": 3,
+ "verdict": "REPRODUCTION FAILED: 8 of 10 arrays differ"
+}
