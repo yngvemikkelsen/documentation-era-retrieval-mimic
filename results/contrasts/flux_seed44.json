@@ -1,0 +1,146 @@
+{
+  "mimic3|own -> cross|1": {
+    "from": 318,
+    "to": 236,
+    "exits": 137,
+    "entries": 55,
+    "net": -82,
+    "exit_pct_of_from": 43.081761006289305
+  },
+  "mimic3|own -> cross|5": {
+    "from": 531,
+    "to": 437,
+    "exits": 166,
+    "entries": 72,
+    "net": -94,
+    "exit_pct_of_from": 31.261770244821093
+  },
+  "mimic3|own -> cross|10": {
+    "from": 629,
+    "to": 525,
+    "exits": 170,
+    "entries": 66,
+    "net": -104,
+    "exit_pct_of_from": 27.027027027027028
+  },
+  "mimic3|own -> mixed|1": {
+    "from": 318,
+    "to": 279,
+    "exits": 108,
+    "entries": 69,
+    "net": -39,
+    "exit_pct_of_from": 33.9622641509434
+  },
+  "mimic3|own -> mixed|5": {
+    "from": 531,
+    "to": 502,
+    "exits": 113,
+    "entries": 84,
+    "net": -29,
+    "exit_pct_of_from": 21.28060263653484
+  },
+  "mimic3|own -> mixed|10": {
+    "from": 629,
+    "to": 593,
+    "exits": 101,
+    "entries": 65,
+    "net": -36,
+    "exit_pct_of_from": 16.05723370429253
+  },
+  "mimic3|unadapted -> own|1": {
+    "from": 102,
+    "to": 318,
+    "exits": 27,
+    "entries": 243,
+    "net": 216,
+    "exit_pct_of_from": 26.470588235294116
+  },
+  "mimic3|unadapted -> own|5": {
+    "from": 243,
+    "to": 531,
+    "exits": 32,
+    "entries": 320,
+    "net": 288,
+    "exit_pct_of_from": 13.168724279835391
+  },
+  "mimic3|unadapted -> own|10": {
+    "from": 320,
+    "to": 629,
+    "exits": 33,
+    "entries": 342,
+    "net": 309,
+    "exit_pct_of_from": 10.3125
+  },
+  "mimic4|own -> cross|1": {
+    "from": 334,
+    "to": 316,
+    "exits": 85,
+    "entries": 67,
+    "net": -18,
+    "exit_pct_of_from": 25.449101796407184
+  },
+  "mimic4|own -> cross|5": {
+    "from": 544,
+    "to": 499,
+    "exits": 107,
+    "entries": 62,
+    "net": -45,
+    "exit_pct_of_from": 19.669117647058822
+  },
+  "mimic4|own -> cross|10": {
+    "from": 624,
+    "to": 580,
+    "exits": 111,
+    "entries": 67,
+    "net": -44,
+    "exit_pct_of_from": 17.78846153846154
+  },
+  "mimic4|own -> mixed|1": {
+    "from": 334,
+    "to": 320,
+    "exits": 75,
+    "entries": 61,
+    "net": -14,
+    "exit_pct_of_from": 22.45508982035928
+  },
+  "mimic4|own -> mixed|5": {
+    "from": 544,
+    "to": 521,
+    "exits": 85,
+    "entries": 62,
+    "net": -23,
+    "exit_pct_of_from": 15.625
+  },
+  "mimic4|own -> mixed|10": {
+    "from": 624,
+    "to": 597,
+    "exits": 89,
+    "entries": 62,
+    "net": -27,
+    "exit_pct_of_from": 14.262820512820513
+  },
+  "mimic4|unadapted -> own|1": {
+    "from": 152,
+    "to": 334,
+    "exits": 28,
+    "entries": 210,
+    "net": 182,
+    "exit_pct_of_from": 18.42105263157895
+  },
+  "mimic4|unadapted -> own|5": {
+    "from": 305,
+    "to": 544,
+    "exits": 31,
+    "entries": 270,
+    "net": 239,
+    "exit_pct_of_from": 10.163934426229508
+  },
+  "mimic4|unadapted -> own|10": {
+    "from": 374,
+    "to": 624,
+    "exits": 33,
+    "entries": 283,
+    "net": 250,
+    "exit_pct_of_from": 8.823529411764707
+  }
+}

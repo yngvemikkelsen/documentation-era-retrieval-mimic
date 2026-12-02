@@ -1,0 +1,146 @@
+{
+  "mimic3|own -> cross|1": {
+    "from": 297,
+    "to": 229,
+    "exits": 125,
+    "entries": 57,
+    "net": -68,
+    "exit_pct_of_from": 42.08754208754209
+  },
+  "mimic3|own -> cross|5": {
+    "from": 533,
+    "to": 436,
+    "exits": 165,
+    "entries": 68,
+    "net": -97,
+    "exit_pct_of_from": 30.95684803001876
+  },
+  "mimic3|own -> cross|10": {
+    "from": 642,
+    "to": 526,
+    "exits": 177,
+    "entries": 61,
+    "net": -116,
+    "exit_pct_of_from": 27.570093457943926
+  },
+  "mimic3|own -> mixed|1": {
+    "from": 297,
+    "to": 269,
+    "exits": 93,
+    "entries": 65,
+    "net": -28,
+    "exit_pct_of_from": 31.31313131313131
+  },
+  "mimic3|own -> mixed|5": {
+    "from": 533,
+    "to": 481,
+    "exits": 117,
+    "entries": 65,
+    "net": -52,
+    "exit_pct_of_from": 21.951219512195124
+  },
+  "mimic3|own -> mixed|10": {
+    "from": 642,
+    "to": 590,
+    "exits": 109,
+    "entries": 57,
+    "net": -52,
+    "exit_pct_of_from": 16.978193146417446
+  },
+  "mimic3|unadapted -> own|1": {
+    "from": 102,
+    "to": 297,
+    "exits": 25,
+    "entries": 220,
+    "net": 195,
+    "exit_pct_of_from": 24.50980392156863
+  },
+  "mimic3|unadapted -> own|5": {
+    "from": 243,
+    "to": 533,
+    "exits": 32,
+    "entries": 322,
+    "net": 290,
+    "exit_pct_of_from": 13.168724279835391
+  },
+  "mimic3|unadapted -> own|10": {
+    "from": 320,
+    "to": 642,
+    "exits": 32,
+    "entries": 354,
+    "net": 322,
+    "exit_pct_of_from": 10.0
+  },
+  "mimic4|own -> cross|1": {
+    "from": 320,
+    "to": 327,
+    "exits": 75,
+    "entries": 82,
+    "net": 7,
+    "exit_pct_of_from": 23.4375
+  },
+  "mimic4|own -> cross|5": {
+    "from": 548,
+    "to": 494,
+    "exits": 105,
+    "entries": 51,
+    "net": -54,
+    "exit_pct_of_from": 19.16058394160584
+  },
+  "mimic4|own -> cross|10": {
+    "from": 622,
+    "to": 586,
+    "exits": 94,
+    "entries": 58,
+    "net": -36,
+    "exit_pct_of_from": 15.112540192926046
+  },
+  "mimic4|own -> mixed|1": {
+    "from": 320,
+    "to": 321,
+    "exits": 76,
+    "entries": 77,
+    "net": 1,
+    "exit_pct_of_from": 23.75
+  },
+  "mimic4|own -> mixed|5": {
+    "from": 548,
+    "to": 526,
+    "exits": 84,
+    "entries": 62,
+    "net": -22,
+    "exit_pct_of_from": 15.328467153284672
+  },
+  "mimic4|own -> mixed|10": {
+    "from": 622,
+    "to": 598,
+    "exits": 80,
+    "entries": 56,
+    "net": -24,
+    "exit_pct_of_from": 12.861736334405144
+  },
+  "mimic4|unadapted -> own|1": {
+    "from": 152,
+    "to": 320,
+    "exits": 34,
+    "entries": 202,
+    "net": 168,
+    "exit_pct_of_from": 22.36842105263158
+  },
+  "mimic4|unadapted -> own|5": {
+    "from": 305,
+    "to": 548,
+    "exits": 33,
+    "entries": 276,
+    "net": 243,
+    "exit_pct_of_from": 10.819672131147541
+  },
+  "mimic4|unadapted -> own|10": {
+    "from": 374,
+    "to": 622,
+    "exits": 31,
+    "entries": 279,
+    "net": 248,
+    "exit_pct_of_from": 8.288770053475936
+  }
+}

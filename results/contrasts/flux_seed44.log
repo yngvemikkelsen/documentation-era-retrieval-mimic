@@ -1,0 +1,67 @@
+====================================================================================================
+WHAT MOVES IN AND OUT OF THE TOP k, AT STEP 2,500
+====================================================================================================
+
+====================================================================================================
+mimic3 RECORDS   n = 1,000
+====================================================================================================
+
+  own -> cross  (replace with other-era model)
+       k     from       to    exits  entries     net   churn   exits as % of 'from'
+       1      318      236      137       55     -82     192    43.1%
+       5      531      437      166       72     -94     238    31.3%
+      10      629      525      170       66    -104     236    27.0%
+
+  own -> mixed  (replace with pooled model)
+       k     from       to    exits  entries     net   churn   exits as % of 'from'
+       1      318      279      108       69     -39     177    34.0%
+       5      531      502      113       84     -29     197    21.3%
+      10      629      593      101       65     -36     166    16.1%
+
+  unadapted -> own  (first adoption)
+       k     from       to    exits  entries     net   churn   exits as % of 'from'
+       1      102      318       27      243    +216     270    26.5%
+       5      243      531       32      320    +288     352    13.2%
+      10      320      629       33      342    +309     375    10.3%
+
+====================================================================================================
+mimic4 RECORDS   n = 1,000
+====================================================================================================
+
+  own -> cross  (replace with other-era model)
+       k     from       to    exits  entries     net   churn   exits as % of 'from'
+       1      334      316       85       67     -18     152    25.4%
+       5      544      499      107       62     -45     169    19.7%
+      10      624      580      111       67     -44     178    17.8%
+
+  own -> mixed  (replace with pooled model)
+       k     from       to    exits  entries     net   churn   exits as % of 'from'
+       1      334      320       75       61     -14     136    22.5%
+       5      544      521       85       62     -23     147    15.6%
+      10      624      597       89       62     -27     151    14.3%
+
+  unadapted -> own  (first adoption)
+       k     from       to    exits  entries     net   churn   exits as % of 'from'
+       1      152      334       28      210    +182     238    18.4%
+       5      305      544       31      270    +239     301    10.2%
+      10      374      624       33      283    +250     316     8.8%
+
+====================================================================================================
+READING IT
+====================================================================================================
+
+  Report the exit count and the entry count, not the net alone. The net is what
+  recall@k shows; it understates how much moved, because exits and entries
+  cancel. A replacement that loses 200 records and gains 73 has the same net as
+  one that loses 127 and gains nothing, and they are not the same event for a
+  clinician looking for a specific old admission.
+
+  The 'exits as % of from' column is the honest version of "one in five of what
+  the outgoing model retrieved is no longer retrieved". It is computed against
+  what the outgoing model actually retrieved, per query, not inferred from two
+  aggregate recall figures.
+
+  Churn under 'unadapted -> own' gives the scale: adoption moves a great many
+  records, so a smaller churn under replacement is not by itself reassuring.
+
+wrote /Users/yngve/projects/paper21e_results/contrasts/flux_seed44.json

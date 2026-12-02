@@ -1,0 +1,70 @@
+================================================================================================
+MIXED-ERA TRAINING — the retraining case
+================================================================================================
+
+configuration check
+  mimic3   clip_grad 1.0  clipped 2500  alive
+  mimic4   clip_grad 1.0  clipped 2500  alive
+  mixed    clip_grad 1.0  clipped 2500  alive
+  query hashes match across all three cells
+
+================================================================================================
+mimic3 RECORDS
+================================================================================================
+  own = trained on mimic3   cross = trained on mimic4   mixed = trained on both
+
+    dose         mixed - unadapted               own - mixed             mixed - cross
+     250  +0.1152* [+0.096,+0.135]  +0.0273* [+0.013,+0.042]  -0.0056  [-0.022,+0.010]
+     500  +0.1628* [+0.141,+0.185]  +0.0135  [-0.002,+0.030]  +0.0321* [+0.015,+0.049]
+   1,000  +0.1852* [+0.162,+0.209]  +0.0143  [-0.002,+0.030]  +0.0342* [+0.016,+0.053]
+   2,500  +0.1906* [+0.166,+0.214]  +0.0465* [+0.029,+0.064]  +0.0426* [+0.023,+0.062]
+
+  recall at step 2,500
+      k  unadapted     cross     mixed       own                 own - mixed            mixed - cross
+      1     0.1020    0.2290    0.2620    0.2960    +0.0340* [+0.010,+0.057] +0.0330* [+0.010,+0.057]
+      5     0.2430    0.4250    0.4770    0.5450    +0.0680* [+0.043,+0.096] +0.0520* [+0.024,+0.079]
+     10     0.3200    0.5190    0.5830    0.6420    +0.0590* [+0.033,+0.085] +0.0640* [+0.037,+0.092]
+
+================================================================================================
+mimic4 RECORDS
+================================================================================================
+  own = trained on mimic4   cross = trained on mimic3   mixed = trained on both
+
+    dose         mixed - unadapted               own - mixed             mixed - cross
+     250  +0.1386* [+0.118,+0.159]  +0.0175* [+0.003,+0.032]  -0.0099  [-0.023,+0.004]
+     500  +0.1658* [+0.143,+0.189]  +0.0037  [-0.011,+0.018]  +0.0087  [-0.007,+0.025]
+   1,000  +0.1806* [+0.157,+0.204]  +0.0157  [-0.000,+0.031]  +0.0153* [+0.001,+0.029]
+   2,500  +0.1753* [+0.153,+0.201]  +0.0267* [+0.009,+0.044]  -0.0026  [-0.020,+0.016]
+
+  recall at step 2,500
+      k  unadapted     cross     mixed       own                 own - mixed            mixed - cross
+      1     0.1520    0.3120    0.3110    0.3330    +0.0220  [-0.001,+0.046] -0.0010  [-0.024,+0.022]
+      5     0.3050    0.4970    0.4980    0.5330    +0.0350* [+0.013,+0.058] +0.0010  [-0.022,+0.025]
+     10     0.3740    0.5890    0.5730    0.6080    +0.0350* [+0.011,+0.057] -0.0160  [-0.040,+0.010]
+
+================================================================================================
+READING IT
+================================================================================================
+
+  Compare the last two columns. "own - mixed" is what you give up by training on
+  everything instead of only the matched era. "mixed - cross" is what you gain by
+  keeping the other era instead of discarding it.
+
+  If "mixed - cross" is much the larger, keep every note you hold when you
+  retrain. If the two are similar, the training set barely matters and the
+  simpler policy wins.
+
+  A negative "own - mixed" would mean mixed beats matched on that era's own
+  records, which would be a stronger result than the deployment rule needs: more
+  data helping even off-era. Check its interval before claiming it.
+
+  The recall table is there because MRR is rank-sensitive. A cost that is present
+  in MRR and gone by recall@10 is a reordering inside the retrieved set, which a
+  reranker absorbs. A cost that persists at recall@10 means documents leave the
+  set and nothing downstream recovers them.
+
+  The configuration check at the top is not a formality. The mixed cell and the
+  2x2 cells must come from the same script and flags, or the difference measures
+  the trajectory rather than the training set.
+
+wrote /Users/yngve/projects/paper21e_results/contrasts/mix_seed42.json

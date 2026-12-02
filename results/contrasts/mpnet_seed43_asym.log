@@ -1,0 +1,61 @@
+====================================================================================================
+ASYMMETRY WITH AN INTERVAL — mpnet_seed43
+====================================================================================================
+  D = d(mimic3) - d(mimic4), resampled independently per era
+  model sentence-transformers/all-mpnet-base-v2
+  min_year 2013   scrub False
+  query hashes match across both cells
+
+  MRR
+    dose   d(earlier)    d(later)           D           95% CI on D   ratio
+     250      +0.0481     +0.0188    +0.0293*     [+0.0051,+0.0528]    2.56
+     500      +0.0513     +0.0262    +0.0251      [-0.0012,+0.0491]    1.95
+   1,000      +0.0614     +0.0264    +0.0349*     [+0.0101,+0.0601]    2.32
+   2,500      +0.0814     +0.0107    +0.0707*     [+0.0414,+0.0997]    7.61
+
+  recall@1
+    dose   d(earlier)    d(later)           D           95% CI on D   ratio
+     250      +0.0500     +0.0190    +0.0310      [+0.0000,+0.0610]    2.63
+     500      +0.0380     +0.0270    +0.0110      [-0.0210,+0.0410]    1.41
+   1,000      +0.0600     +0.0210    +0.0390*     [+0.0080,+0.0690]    2.86
+   2,500      +0.0680     -0.0070    +0.0750*     [+0.0380,+0.1100]   -9.71
+
+  recall@3
+    dose   d(earlier)    d(later)           D           95% CI on D   ratio
+     250      +0.0400     +0.0240    +0.0160      [-0.0140,+0.0480]    1.67
+     500      +0.0640     +0.0270    +0.0370*     [+0.0020,+0.0700]    2.37
+   1,000      +0.0630     +0.0250    +0.0380      [-0.0010,+0.0730]    2.52
+   2,500      +0.0890     +0.0330    +0.0560*     [+0.0170,+0.0940]    2.70
+
+  recall@5
+    dose   d(earlier)    d(later)           D           95% CI on D   ratio
+     250      +0.0500     +0.0150    +0.0350*     [+0.0040,+0.0670]    3.33
+     500      +0.0780     +0.0280    +0.0500*     [+0.0140,+0.0850]    2.79
+   1,000      +0.0620     +0.0320    +0.0300      [-0.0070,+0.0670]    1.94
+   2,500      +0.0970     +0.0540    +0.0430*     [+0.0040,+0.0830]    1.80
+
+  recall@10
+    dose   d(earlier)    d(later)           D           95% CI on D   ratio
+     250      +0.0530     +0.0120    +0.0410*     [+0.0050,+0.0740]    4.42
+     500      +0.0790     +0.0100    +0.0690*     [+0.0330,+0.1050]    7.90
+   1,000      +0.0650     +0.0360    +0.0290      [-0.0100,+0.0670]    1.81
+   2,500      +0.1160     +0.0360    +0.0800*     [+0.0430,+0.1180]    3.22
+
+====================================================================================================
+READING IT
+====================================================================================================
+
+  The starred rows are the ones that establish an asymmetry. A row where both
+  d values exclude zero but D does not is a row where the two shortfalls are
+  both real and cannot be told apart: report it that way and not as an
+  asymmetry.
+
+  D is wider than either d because it carries two eras' sampling variance and
+  the two estimates are independent, not paired. That width is correct for this
+  claim; narrowing it would need more queries per era, not a different test.
+
+  The ratio column is descriptive only. It has no interval, it is unstable when
+  the denominator is near zero, and it should not be reported as an effect size
+  without the difference beside it.
+
+wrote /Users/yngve/projects/paper21e_results/contrasts/mpnet_seed43_asym.json

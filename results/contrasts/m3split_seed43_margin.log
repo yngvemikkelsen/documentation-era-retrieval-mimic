@@ -1,0 +1,116 @@
+======================================================================================================
+BASELINE CHECK — step 0 must be identical in both cells
+======================================================================================================
+  mimic3_carevue: n=1,000  MRR 0.1447  identical
+  mimic3_metavision: n=1,000  MRR 0.2043  identical
+
+======================================================================================================
+mimic3_carevue RECORDS — MRR
+======================================================================================================
+  b = adapted on mimic3_carevue minus unadapted
+  c = adapted on mimic3_metavision minus unadapted   <- answers help or harm
+  d = adapted on mimic3_carevue minus adapted on mimic3_metavision
+
+    dose                        b                        c                        d   b-(c+d)
+     250  +0.1610*[+0.141,+0.182]  +0.1249*[+0.105,+0.145]  +0.0361*[+0.017,+0.054]   0.00e+00
+     500  +0.1857*[+0.165,+0.209]  +0.1261*[+0.105,+0.148]  +0.0596*[+0.040,+0.080]   0.00e+00
+   1,000  +0.1973*[+0.175,+0.221]  +0.1433*[+0.122,+0.165]  +0.0539*[+0.035,+0.074]   0.00e+00
+   2,500  +0.2151*[+0.191,+0.240]  +0.1376*[+0.114,+0.160]  +0.0775*[+0.056,+0.101]   0.00e+00
+
+  c in recall terms — adapted on mimic3_metavision minus unadapted, on mimic3_carevue records
+    dose                 recall@1                 recall@3                 recall@5                recall@10
+     250  +0.1060*[+0.083,+0.129]  +0.1480*[+0.120,+0.176]  +0.1560*[+0.129,+0.184]  +0.1530*[+0.125,+0.181]
+     500  +0.1030*[+0.079,+0.126]  +0.1530*[+0.124,+0.181]  +0.1520*[+0.122,+0.181]  +0.1580*[+0.129,+0.187]
+   1,000  +0.1110*[+0.087,+0.135]  +0.1810*[+0.151,+0.210]  +0.1770*[+0.146,+0.208]  +0.1840*[+0.154,+0.214]
+   2,500  +0.1100*[+0.085,+0.135]  +0.1580*[+0.128,+0.187]  +0.1750*[+0.144,+0.205]  +0.1810*[+0.150,+0.212]
+
+  d in recall terms — the shortfall, on mimic3_carevue records
+    dose                 recall@1                 recall@3                 recall@5                recall@10
+     250  +0.0180 [-0.004,+0.040]  +0.0520*[+0.028,+0.076]  +0.0580*[+0.034,+0.082]  +0.0660*[+0.040,+0.091]
+     500  +0.0410*[+0.016,+0.067]  +0.0720*[+0.048,+0.099]  +0.0860*[+0.062,+0.110]  +0.1080*[+0.081,+0.134]
+   1,000  +0.0410*[+0.016,+0.067]  +0.0520*[+0.026,+0.079]  +0.0810*[+0.052,+0.108]  +0.1020*[+0.076,+0.128]
+   2,500  +0.0580*[+0.033,+0.084]  +0.1000*[+0.072,+0.131]  +0.1010*[+0.071,+0.132]  +0.1180*[+0.089,+0.148]
+
+  levels on mimic3_carevue records, for scale
+    dose           model       MRR       r@1       r@3       r@5      r@10
+       0       unadapted    0.1447    0.0920    0.1620    0.2140    0.2990
+     250on mimic3_carevue (own)    0.3056    0.2160    0.3620    0.4280    0.5180
+     250on mimic3_metavision (cross)    0.2696    0.1980    0.3100    0.3700    0.4520
+     500on mimic3_carevue (own)    0.3304    0.2360    0.3870    0.4520    0.5650
+     500on mimic3_metavision (cross)    0.2708    0.1950    0.3150    0.3660    0.4570
+   1,000on mimic3_carevue (own)    0.3419    0.2440    0.3950    0.4720    0.5850
+   1,000on mimic3_metavision (cross)    0.2880    0.2030    0.3430    0.3910    0.4830
+   2,500on mimic3_carevue (own)    0.3597    0.2600    0.4200    0.4900    0.5980
+   2,500on mimic3_metavision (cross)    0.2823    0.2020    0.3200    0.3890    0.4800
+
+======================================================================================================
+mimic3_metavision RECORDS — MRR
+======================================================================================================
+  b = adapted on mimic3_metavision minus unadapted
+  c = adapted on mimic3_carevue minus unadapted   <- answers help or harm
+  d = adapted on mimic3_metavision minus adapted on mimic3_carevue
+
+    dose                        b                        c                        d   b-(c+d)
+     250  +0.1443*[+0.123,+0.166]  +0.1326*[+0.112,+0.153]  +0.0117 [-0.004,+0.028]   0.00e+00
+     500  +0.1504*[+0.129,+0.174]  +0.1583*[+0.135,+0.181]  -0.0079 [-0.027,+0.011]   0.00e+00
+   1,000  +0.1705*[+0.147,+0.193]  +0.1464*[+0.124,+0.168]  +0.0241*[+0.003,+0.044]   0.00e+00
+   2,500  +0.1600*[+0.138,+0.182]  +0.1408*[+0.118,+0.164]  +0.0192 [-0.001,+0.040]   0.00e+00
+
+  c in recall terms — adapted on mimic3_carevue minus unadapted, on mimic3_metavision records
+    dose                 recall@1                 recall@3                 recall@5                recall@10
+     250  +0.1050*[+0.080,+0.129]  +0.1540*[+0.128,+0.180]  +0.1780*[+0.151,+0.206]  +0.1930*[+0.163,+0.222]
+     500  +0.1220*[+0.094,+0.148]  +0.1940*[+0.166,+0.224]  +0.2160*[+0.186,+0.246]  +0.2110*[+0.182,+0.242]
+   1,000  +0.1160*[+0.090,+0.140]  +0.1640*[+0.138,+0.193]  +0.1960*[+0.166,+0.227]  +0.2110*[+0.181,+0.243]
+   2,500  +0.1160*[+0.091,+0.141]  +0.1610*[+0.133,+0.189]  +0.1850*[+0.154,+0.215]  +0.1920*[+0.160,+0.222]
+
+  d in recall terms — the shortfall, on mimic3_metavision records
+    dose                 recall@1                 recall@3                 recall@5                recall@10
+     250  +0.0150 [-0.005,+0.036]  +0.0050 [-0.018,+0.027]  +0.0030 [-0.019,+0.027]  +0.0040 [-0.019,+0.026]
+     500  +0.0080 [-0.015,+0.031]  -0.0300*[-0.057,-0.004]  -0.0320*[-0.059,-0.004]  -0.0120 [-0.038,+0.014]
+   1,000  +0.0280*[+0.001,+0.051]  +0.0240 [-0.003,+0.050]  +0.0220 [-0.005,+0.049]  +0.0160 [-0.011,+0.043]
+   2,500  +0.0170 [-0.007,+0.043]  +0.0200 [-0.008,+0.047]  +0.0080 [-0.019,+0.036]  +0.0210 [-0.007,+0.050]
+
+  levels on mimic3_metavision records, for scale
+    dose           model       MRR       r@1       r@3       r@5      r@10
+       0       unadapted    0.2043    0.1490    0.2300    0.2730    0.3540
+     250on mimic3_carevue (cross)    0.3369    0.2540    0.3840    0.4510    0.5470
+     250on mimic3_metavision (own)    0.3487    0.2690    0.3890    0.4540    0.5510
+     500on mimic3_carevue (cross)    0.3626    0.2710    0.4240    0.4890    0.5650
+     500on mimic3_metavision (own)    0.3547    0.2790    0.3940    0.4570    0.5530
+   1,000on mimic3_carevue (cross)    0.3507    0.2650    0.3940    0.4690    0.5650
+   1,000on mimic3_metavision (own)    0.3748    0.2930    0.4180    0.4910    0.5810
+   2,500on mimic3_carevue (cross)    0.3451    0.2650    0.3910    0.4580    0.5460
+   2,500on mimic3_metavision (own)    0.3643    0.2820    0.4110    0.4660    0.5670
+
+======================================================================================================
+READING IT
+======================================================================================================
+
+  Read c first. c is the answer to whether cross-era adaptation helps or harms.
+
+  c > 0 and its interval above zero: adaptation on the other era improves
+  retrieval on these records. There is no backward-compatibility failure, and d
+  is the gain forgone rather than a loss incurred.
+
+  c < 0 and its interval below zero: adaptation on the other era makes these
+  records harder to retrieve than doing nothing. That is a real degradation.
+
+  c straddling zero: the data cannot separate help from harm at that dose.
+
+  Then read c down the dose column. A c that shrinks towards zero as the dose
+  grows means the margin is being consumed, and an encoder starting closer to
+  clinical text could show c < 0. A c that holds means the claim is stable over
+  the range tested. This is a proxy for encoder distance, not a substitute for
+  running a near encoder: dose also changes how far the model has specialised to
+  one era, so it bounds the claim rather than settling it.
+
+  Then compare the MRR and recall@10 columns for the same contrast. Present in
+  MRR and absent at recall@10 means a reordering inside the retrieved set, which
+  a top-10 context window or a cross-encoder reranker would absorb. Present at
+  recall@10 means documents leave the retrieved set, and no later stage recovers
+  them.
+
+  b-(c+d) is an arithmetic check and must be at machine precision. Anything
+  larger means the three contrasts were not computed on the same queries.
+
+wrote /Users/yngve/projects/paper21e_results/contrasts/m3split_seed43_margin.json
